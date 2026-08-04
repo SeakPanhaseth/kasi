@@ -105,6 +105,11 @@ class Marketplace:
         if not file_service.delete_product(product_id):
             raise MarketplaceError(f"Product {product_id} not found.")
         return True
+    product = market.add_product(
+    farmer_id=data.get("farmer_id"),
+    name=data.get("name"),
+    ...
+)
 
     # ---------- Stats & reports ----------
 

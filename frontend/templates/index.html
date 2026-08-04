@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>កសិ KASI — ទីផ្សារកសិករកម្ពុជា</title>
+<meta name="description" content="កសិ (KASI) ភ្ជាប់កសិករកម្ពុជាទៅកាន់អ្នកទិញផ្ទាល់ គ្មានអ្នកកណ្តាល" />
+<meta name="theme-color" content="#2E7D32" />
+<link rel="icon" href="/static/img/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="/static/img/favicon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/static/img/favicon-48.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/static/img/favicon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/static/img/apple-touch-icon.png" />
+<link rel="manifest" href="/static/img/site.webmanifest" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Battambang:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<!-- ============ LOADING SCREEN ============ -->
+<div id="appLoader" class="app-loader" aria-hidden="true">
+  <img class="app-loader-logo" src="/static/img/kasi-logo.png" alt="" width="96" height="96" />
+  <div class="app-loader-bar"><span></span></div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="krama-strip"></div>
+  <div class="header-inner">
+    <div class="brand" data-tab-target="home">
+      <img class="brand-logo" src="/static/img/kasi-logo.png" alt="KASI — កសិ" width="42" height="42" loading="eager" decoding="async" />
+      <span class="brand-text">
+        <span class="brand-khmer">កសិ</span>
+        <span class="brand-name">KASI</span>
+      </span>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="ម៉ឺនុយចម្បង">
+      <button class="tab-btn active" data-tab="home"><span aria-hidden="true">🏠</span> ទំព័រដើម</button>
+      <button class="tab-btn" data-tab="market"><span aria-hidden="true">🛒</span> ទីផ្សារ</button>
+      <button class="tab-btn" data-tab="dashboard"><span aria-hidden="true">🚜</span> ផ្ទាំងកសិករ</button>
+      <button class="tab-btn" data-tab="weather"><span aria-hidden="true">🌦️</span> អាកាសធាតុ</button>
+      <button class="tab-btn" data-tab="stats"><span aria-hidden="true">📊</span> ស្ថិតិ</button>
+      <button class="tab-btn" data-tab="about"><span aria-hidden="true">ℹ️</span> អំពីយើង</button>
+    </nav>
+    <div class="session-badge" id="sessionBadge">👤 មិនទាន់ចូលប្រើប្រាស់ទេ</div>
+    <button class="nav-toggle" id="navToggle" aria-label="បើកម៉ឺនុយ" aria-expanded="false">☰</button>
+  </div>
+  <div class="krama-strip"></div>
+</header>
+
+<!-- Toast notifications -->
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<main>
+
+  <!-- ============ HOME TAB ============ -->
+  <section class="tab-panel active" id="tab-home">
+
+    <section class="hero">
+      <div class="hero-decor" aria-hidden="true">
+        <span class="cloud c1">☁️</span>
+        <span class="cloud c2">☁️</span>
+        <span class="cloud c3">☁️</span>
+        <span class="bird b1">🕊️</span>
+        <span class="bird b2">🕊️</span>
+        <span class="bird b3">🕊️</span>
+        <span class="leaf l1">🍃</span>
+        <span class="leaf l2">🍃</span>
+        <span class="leaf l3">🍃</span>
+        <span class="leaf l4">🍃</span>
+      </div>
+      <div class="hero-text">
+        <p class="eyebrow">ភ្ជាប់កសិករកម្ពុជាទៅកាន់អ្នកទិញ · គ្មានអ្នកកណ្តាល</p>
+        <h1>ផលិតផលស្រស់ៗ <em>ផ្ទាល់</em>ពីស្រែចម្ការ</h1>
+        <p class="hero-sub">កសិ ជួយឱ្យកសិករដាក់លក់អ្វីដែលទើបប្រមូលផលថ្ងៃនេះ ហើយអ្នកទិញអាចស្វែងរកបានយ៉ាងងាយ — ជាមួយព័ត៌មានអាកាសធាតុផ្ទាល់ ដើម្បីគ្រប់គ្រងពេលវេលាប្រមូលផល និងដឹកជញ្ជូនឱ្យបានត្រឹមត្រូវ។</p>
+        <div class="hero-cta">
+          <a href="/register" class="btn btn-primary btn-lg"><span aria-hidden="true">🧺</span> ចុះឈ្មោះជាអតិថិជន</a>
+          <button class="btn btn-secondary btn-lg quick-nav-card" data-tab="dashboard"><span aria-hidden="true">🚜</span> ចុះឈ្មោះជាកសិករ</button>
+          <button class="btn btn-ghost btn-lg quick-nav-card" data-tab="market"><span aria-hidden="true">🛒</span> មើលទីផ្សារ</button>
+        </div>
+        <div class="hero-stats" id="heroStats">
+          <div class="hero-stat"><span class="num" id="statCount">—</span><span class="label">📦 ផលិតផលកំពុងលក់</span></div>
+          <div class="hero-stat"><span class="num" id="statAvg">—</span><span class="label">💰 តម្លៃមធ្យម</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 480 420" xmlns="http://www.w3.org/2000/svg" class="hero-illustration">
+          <!-- distant mountains -->
+          <path d="M-10 260 L70 190 L140 250 L210 175 L300 250 L360 200 L490 260 L490 300 L-10 300 Z" fill="var(--sky-light)" opacity="0.8"/>
+          <path d="M-10 275 L100 215 L190 270 L280 210 L490 275 L490 300 L-10 300 Z" fill="var(--paddy-light)" opacity="0.9"/>
+          <!-- sun with rotating rays -->
+          <g class="ray">
+            <g stroke="var(--gold)" stroke-width="4" stroke-linecap="round">
+              <line x1="380" y1="14" x2="380" y2="0"/>
+              <line x1="380" y1="146" x2="380" y2="160"/>
+              <line x1="446" y1="80" x2="460" y2="80"/>
+              <line x1="300" y1="80" x2="314" y2="80"/>
+              <line x1="428" y1="28" x2="438" y2="18"/>
+              <line x1="322" y1="132" x2="332" y2="142"/>
+              <line x1="428" y1="132" x2="438" y2="142"/>
+              <line x1="322" y1="28" x2="332" y2="18"/>
+            </g>
+          </g>
+          <circle class="sun" cx="380" cy="80" r="46" fill="var(--gold-light)"/>
+          <circle class="sun" cx="380" cy="80" r="30" fill="var(--gold)"/>
+          <path d="M0 300 Q 240 250 480 300 L480 420 L0 420 Z" fill="var(--paddy-light)"/>
+          <path d="M0 330 Q 240 285 480 330 L480 420 L0 420 Z" fill="var(--paddy)" opacity="0.9"/>
+          <g stroke="var(--paddy-deep)" stroke-width="3" stroke-linecap="round" opacity="0.55">
+            <path d="M40 340 q6 -24 -4 -40"/><path d="M75 348 q6 -24 -4 -40"/><path d="M112 342 q6 -24 -4 -40"/>
+            <path d="M150 352 q6 -24 -4 -40"/><path d="M188 344 q6 -24 -4 -40"/><path d="M226 354 q6 -24 -4 -40"/>
+            <path d="M264 346 q6 -24 -4 -40"/><path d="M302 356 q6 -24 -4 -40"/><path d="M340 346 q6 -24 -4 -40"/>
+            <path d="M378 356 q6 -24 -4 -40"/><path d="M416 346 q6 -24 -4 -40"/><path d="M452 354 q6 -24 -4 -40"/>
+          </g>
+          <!-- small tractor -->
+          <g transform="translate(20 250)">
+            <rect x="18" y="-6" width="52" height="26" rx="4" fill="var(--paddy-deep)"/>
+            <rect x="24" y="-24" width="26" height="20" rx="3" fill="var(--paddy)"/>
+            <circle class="tractor-wheel" cx="26" cy="24" r="13" fill="var(--soil-deep)"/>
+            <circle cx="26" cy="24" r="5" fill="var(--gold-light)"/>
+            <circle class="tractor-wheel" cx="64" cy="24" r="8" fill="var(--soil-deep)"/>
+            <circle cx="64" cy="24" r="3" fill="var(--gold-light)"/>
+          </g>
+          <!-- farmer + rice basket group -->
+          <g transform="translate(150 190)">
+            <ellipse cx="40" cy="230" rx="70" ry="14" fill="var(--soil)" opacity="0.15"/>
+            <path d="M-10 120 Q40 90 90 120 L90 230 Q40 245 -10 230 Z" fill="var(--soil)"/>
+            <path d="M-6 120 Q40 96 86 120 L86 150 Q40 168 -6 150 Z" fill="var(--soil-deep)" opacity="0.3"/>
+            <circle cx="40" cy="70" r="30" fill="#3a2a1c"/>
+            <path d="M-6 62 Q40 4 86 62 Q40 40 -6 62 Z" fill="var(--gold-deep)"/>
+            <ellipse cx="40" cy="60" rx="52" ry="12" fill="var(--gold)"/>
+            <circle cx="40" cy="60" r="7" fill="var(--gold-deep)"/>
+            <path d="M92 150 q34 -8 40 20 q-26 10 -40 -6 Z" fill="var(--soil)"/>
+            <path d="M-8 150 q-30 -4 -34 22 q24 12 38 -4 Z" fill="var(--soil)"/>
+            <ellipse cx="128" cy="150" rx="22" ry="16" fill="var(--gold-light)" stroke="var(--soil-deep)" stroke-width="3"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="quick-nav">
+      <button class="quick-nav-card card" data-tab="market">
+        <span class="qn-icon" aria-hidden="true">🛒</span>
+        <span class="qn-title">ទីផ្សារ</span>
+        <span class="qn-desc">រកមើល និងទិញផលិតផលស្រស់ៗ</span>
+      </button>
+      <button class="quick-nav-card card" data-tab="dashboard">
+        <span class="qn-icon" aria-hidden="true">🚜</span>
+        <span class="qn-title">ផ្ទាំងកសិករ</span>
+        <span class="qn-desc">ចុះឈ្មោះ ចូល និងដាក់លក់ទំនិញ</span>
+      </button>
+      <button class="quick-nav-card card" data-tab="weather">
+        <span class="qn-icon" aria-hidden="true">🌦️</span>
+        <span class="qn-title">អាកាសធាតុ</span>
+        <span class="qn-desc">ពិនិត្យអាកាសធាតុតាមខេត្ត</span>
+      </button>
+      <button class="quick-nav-card card" data-tab="stats">
+        <span class="qn-icon" aria-hidden="true">📊</span>
+        <span class="qn-title">ស្ថិតិ</span>
+        <span class="qn-desc">និន្នាការទីផ្សារ និងតម្លៃ</span>
+      </button>
+    </section>
+
+    <section class="krama-divider" aria-hidden="true"></section>
+
+    <!-- ===== Stats counters ===== -->
+    <section class="stats-counter-section">
+      <div class="section-head">
+        <span class="section-eyebrow">📊 លេខរបស់កសិ</span>
+        <h2>ទីផ្សារកំពុងលូតលាស់</h2>
+        <p>ចំនួនកសិករ ផលិតផល និងការទុកចិត្តពីអតិថិជនកើនឡើងជារៀងរាល់ថ្ងៃ</p>
+      </div>
+      <div class="counter-grid" id="counterGrid">
+        <div class="counter-card"><div class="c-icon">👨‍🌾</div><div class="c-num" data-target="0" id="cntFarmers">0</div><div class="c-label">កសិករចូលរួម</div></div>
+        <div class="counter-card"><div class="c-icon">📦</div><div class="c-num" data-target="0" id="cntProducts">0</div><div class="c-label">ផលិតផលកំពុងលក់</div></div>
+        <div class="counter-card"><div class="c-icon">🗺️</div><div class="c-num" data-target="0" id="cntProvinces">0</div><div class="c-label">ខេត្តគ្របដណ្តប់</div></div>
+        <div class="counter-card"><div class="c-icon">🌟</div><div class="c-num" data-target="0" id="cntRating">0</div><div class="c-label">ការវាយតម្លៃពីអតិថិជន</div></div>
+      </div>
+    </section>
+
+    <!-- ===== Product categories ===== -->
+    <section class="category-section">
+      <div class="section-head">
+        <span class="section-eyebrow">🛍️ ប្រភេទផលិតផល</span>
+        <h2>រកមើលតាមប្រភេទ</h2>
+        <p>ចុចប្រភេទណាមួយ ដើម្បីរកមើលទំនិញនៅទីផ្សារភ្លាមៗ</p>
+      </div>
+      <div class="category-grid" id="categoryGrid">
+        <button class="category-card cat-rice" data-cat="Rice"><span class="cc-icon" aria-hidden="true">🌾</span><span class="cc-name">ស្រូវ</span><span class="cc-count">— ទំនិញ</span></button>
+        <button class="category-card cat-vegetables" data-cat="Vegetables"><span class="cc-icon" aria-hidden="true">🥬</span><span class="cc-name">បន្លែ</span><span class="cc-count">— ទំនិញ</span></button>
+        <button class="category-card cat-fruits" data-cat="Fruits"><span class="cc-icon" aria-hidden="true">🍎</span><span class="cc-name">ផ្លែឈើ</span><span class="cc-count">— ទំនិញ</span></button>
+        <button class="category-card cat-fish" data-cat="Fish"><span class="cc-icon" aria-hidden="true">🐟</span><span class="cc-name">ត្រី</span><span class="cc-count">— ទំនិញ</span></button>
+        <button class="category-card cat-meat" data-cat="Meat"><span class="cc-icon" aria-hidden="true">🥩</span><span class="cc-name">សាច់</span><span class="cc-count">— ទំនិញ</span></button>
+        <button class="category-card cat-flowers" data-cat="Flowers"><span class="cc-icon" aria-hidden="true">🌸</span><span class="cc-name">ផ្កា</span><span class="cc-count">— ទំនិញ</span></button>
+      </div>
+    </section>
+
+    <!-- ===== Featured products ===== -->
+    <section class="featured-section">
+      <div class="section-head">
+        <span class="section-eyebrow">✨ លក់ដាច់បំផុត</span>
+        <h2>ផលិតផលថ្មីៗ</h2>
+        <p>ជ្រើសរើសពីអ្វីដែលទើបប្រកាសលក់ថ្មីៗនៅលើទីផ្សារ</p>
+      </div>
+      <div class="product-grid" id="homeFeaturedGrid">
+        <p class="empty-state loading-text">កំពុងផ្ទុកទំនិញ…</p>
+      </div>
+      <div style="text-align:center; margin-top:22px;">
+        <button class="btn btn-ghost quick-nav-card" data-tab="market"><span aria-hidden="true">🛒</span> មើលទំនិញទាំងអស់</button>
+      </div>
+    </section>
+
+    <section class="home-weather-preview card" id="homeWeatherPreview">
+      <div class="hwp-head">
+        <h3><span aria-hidden="true">🌦️</span> អាកាសធាតុថ្ងៃនេះ — ភ្នំពេញ</h3>
+        <button class="btn btn-ghost btn-sm quick-nav-card" data-tab="weather">មើលខេត្តផ្សេង →</button>
+      </div>
+      <div id="homeWeatherBody"><p class="empty-state loading-text">កំពុងផ្ទុកអាកាសធាតុ…</p></div>
+    </section>
+
+    <!-- ===== How KASI works ===== -->
+    <section class="timeline-section">
+      <div class="section-head">
+        <span class="section-eyebrow">🧭 ជំហានៗ</span>
+        <h2>របៀបដែលកសិដំណើរការ</h2>
+        <p>ចាប់ពីចុះឈ្មោះរហូតដល់ការដឹកជញ្ជូន — ងាយស្រួល និងឆាប់រហ័ស</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-step"><div class="ts-badge">1️⃣</div><div class="ts-title">កសិករចុះឈ្មោះ</div><div class="ts-desc">បង្កើតគណនីក្នុងរយៈពេលមួយនាទី</div></div>
+        <div class="timeline-step"><div class="ts-badge">2️⃣</div><div class="ts-title">ដាក់លក់ផលិតផល</div><div class="ts-desc">បន្ថែមទំនិញ តម្លៃ និងបរិមាណ</div></div>
+        <div class="timeline-step"><div class="ts-badge">3️⃣</div><div class="ts-title">អ្នកទិញស្វែងរក</div><div class="ts-desc">ត្រង តាមប្រភេទ ខេត្ត ឬតម្លៃ</div></div>
+        <div class="timeline-step"><div class="ts-badge">4️⃣</div><div class="ts-title">ដាក់ការកម្មង់</div><div class="ts-desc">ទាក់ទងផ្ទាល់ជាមួយកសិករ</div></div>
+        <div class="timeline-step"><div class="ts-badge">5️⃣</div><div class="ts-title">ដឹកជញ្ជូន</div><div class="ts-desc">ទទួលបានផលិតផលថ្មីៗដល់ផ្ទះ</div></div>
+      </div>
+    </section>
+
+    <!-- ===== Why choose KASI ===== -->
+    <section class="features-section">
+      <div class="section-head">
+        <span class="section-eyebrow">💚 ហេតុអ្វីជ្រើសរើសកសិ</span>
+        <h2>ជឿទុកចិត្តដោយកសិករ និងអ្នកទិញ</h2>
+      </div>
+      <div class="features-grid">
+        <div class="card feature-card"><div class="f-icon" aria-hidden="true">🚜</div><h3>ផ្ទាល់ពីកសិករ</h3><p>គ្មានអ្នកកណ្តាល ទំនិញមកពីស្រែចម្ការផ្ទាល់។</p></div>
+        <div class="card feature-card"><div class="f-icon" aria-hidden="true">💰</div><h3>តម្លៃប្រកួតប្រជែង</h3><p>កសិករកំណត់តម្លៃដោយខ្លួនឯង ចំណេញច្រើនជាង។</p></div>
+        <div class="card feature-card"><div class="f-icon" aria-hidden="true">🌦</div><h3>ព័ត៌មានអាកាសធាតុ</h3><p>ជួយគ្រោងប្រមូលផល និងដឹកជញ្ជូនឱ្យត្រឹមត្រូវ។</p></div>
+        <div class="card feature-card"><div class="f-icon" aria-hidden="true">📱</div><h3>ប្រើប្រាស់ងាយស្រួល</h3><p>ចំណុចប្រទាក់ភាសាខ្មែរ សាមញ្ញ រហ័ស។</p></div>
+        <div class="card feature-card"><div class="f-icon" aria-hidden="true">🚚</div><h3>ដឹកជញ្ជូនរហ័ស</h3><p>ទំនិញស្រស់ៗពីស្រែដល់តុរបស់អ្នក។</p></div>
+        <div class="card feature-card"><div class="f-icon" aria-hidden="true">⭐️</div><h3>ទីផ្សារគួរឱ្យទុកចិត្ត</h3><p>ព័ត៌មានកសិករ និងផលិតផលច្បាស់លាស់។</p></div>
+      </div>
+    </section>
+
+    <!-- ===== Testimonials ===== -->
+    <section class="testimonials-section">
+      <div class="section-head">
+        <span class="section-eyebrow">💬 មតិរបស់អ្នកប្រើប្រាស់</span>
+        <h2>អ្វីដែលអ្នកប្រើប្រាស់និយាយ</h2>
+      </div>
+      <div class="testimonial-carousel" id="testimonialCarousel">
+        <div class="testimonial-track" id="testimonialTrack">
+          <div class="testimonial-slide">
+            <div class="t-stars" aria-hidden="true">★★★★★</div>
+            <p class="t-quote">"តាំងពីប្រើកសិ ខ្ញុំលក់ស្រូវបានលឿន និងតម្លៃប្រសើរជាងមុន គ្មានឈ្មួញកណ្តាលទៀតទេ។"</p>
+            <div class="t-avatar" aria-hidden="true">សុ</div>
+            <div class="t-name">សុខ សុភា</div>
+            <div class="t-role">កសិករ — ខេត្តបាត់ដំបង</div>
+          </div>
+          <div class="testimonial-slide">
+            <div class="t-stars" aria-hidden="true">★★★★★</div>
+            <p class="t-quote">"ខ្ញុំចូលចិត្តមើលអាកាសធាតុមុនកម្មង់ទំនិញ ជួយឱ្យខ្ញុំគ្រោងកាលវិភាគទិញបានត្រឹមត្រូវ។"</p>
+            <div class="t-avatar" aria-hidden="true">ដា</div>
+            <div class="t-name">ដារា វិចិត្រ</div>
+            <div class="t-role">អ្នកទិញ — ភ្នំពេញ</div>
+          </div>
+          <div class="testimonial-slide">
+            <div class="t-stars" aria-hidden="true">★★★★★</div>
+            <p class="t-quote">"ជាអាជីវកម្មកសិកម្មខ្នាតតូច កសិជួយឱ្យយើងស្វែងរកអ្នកផ្គត់ផ្គង់ស្រស់ៗបានយ៉ាងងាយ។"</p>
+            <div class="t-avatar" aria-hidden="true">ចា</div>
+            <div class="t-name">ចាន់ថា អ្នកជំនួញ</div>
+            <div class="t-role">អាជីវកម្មកសិកម្ម — សៀមរាប</div>
+          </div>
+        </div>
+        <div class="testimonial-dots" id="testimonialDots"></div>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta-section">
+      <div class="cta-banner">
+        <h2><span aria-hidden="true">🌾</span> ចាប់ផ្តើមលក់ថ្ងៃនេះ</h2>
+        <p>ចូលរួមជាមួយកសិកររាប់រយនាក់ ដែលកំពុងលក់ផលិតផលផ្ទាល់ដល់អ្នកទិញទូទាំងប្រទេស។</p>
+        <div class="cta-actions">
+          <a href="/register" class="btn btn-secondary btn-lg"><span aria-hidden="true">🧺</span> ចុះឈ្មោះជាអតិថិជន</a>
+          <button class="btn btn-ghost on-dark btn-lg quick-nav-card" data-tab="dashboard"><span aria-hidden="true">🚜</span> ចុះឈ្មោះជាកសិករ</button>
+          <button class="btn btn-ghost on-dark btn-lg quick-nav-card" data-tab="market"><span aria-hidden="true">🛒</span> រកមើលទំនិញ</button>
+        </div>
+      </div>
+    </section>
+
+  </section>
+
+  <!-- ============ MARKET TAB ============ -->
+  <section class="tab-panel" id="tab-market">
+    <div class="panel-header">
+      <h2><span aria-hidden="true">🛒</span> ទីផ្សារ</h2>
+      <div class="filters">
+        <div class="search-bar">
+          <span class="search-ico" aria-hidden="true">🔍</span>
+          <input type="text" id="filterSearch" placeholder="ស្វែងរកតាមឈ្មោះទំនិញ…" aria-label="ស្វែងរកតាមឈ្មោះទំនិញ" />
+        </div>
+        <select id="filterCategory" aria-label="ត្រងតាមប្រភេទ">
+          <option value="">ប្រភេទទាំងអស់</option>
+          <option value="Rice">🌾 ស្រូវ</option>
+          <option value="Vegetables">🥬 បន្លែ</option>
+          <option value="Fruits">🍎 ផ្លែឈើ</option>
+          <option value="Meat">🥩 សាច់</option>
+          <option value="Fish">🐟 ត្រី</option>
+          <option value="Flowers">🌸 ផ្កា</option>
+          <option value="Other">📦 ផ្សេងៗ</option>
+        </select>
+        <input type="number" id="filterMinPrice" placeholder="តម្លៃអប្បបរមា ($)" aria-label="តម្លៃអប្បបរមា" />
+        <input type="number" id="filterMaxPrice" placeholder="តម្លៃអតិបរមា ($)" aria-label="តម្លៃអតិបរមា" />
+        <select id="sortBy" aria-label="តម្រៀបតាម">
+          <option value="">តម្រៀបតាម…</option>
+          <option value="price">💰 តម្លៃ</option>
+          <option value="category">🏷️ ប្រភេទ</option>
+          <option value="harvest_date">📅 ថ្ងៃប្រមូលផល</option>
+        </select>
+        <button id="applyFilters" class="btn btn-primary"><span aria-hidden="true">🔍</span> ស្វែងរក</button>
+        <button id="exportBtn" class="btn btn-ghost"><span aria-hidden="true">📤</span> នាំចេញ CSV</button>
+      </div>
+    </div>
+    <div class="product-grid" id="productGrid">
+      <p class="empty-state loading-text">កំពុងផ្ទុកទំនិញ…</p>
+    </div>
+  </section>
+
+  <!-- ============ DASHBOARD TAB ============ -->
+  <section class="tab-panel" id="tab-dashboard">
+    <div class="panel-header"><h2><span aria-hidden="true">🚜</span> ផ្ទាំងកសិករ</h2></div>
+    <div class="dashboard-grid">
+
+      <div class="card" id="authCard">
+        <div id="authLoggedOut">
+          <div class="auth-logo-wrap">
+            <img class="auth-logo" src="/static/img/kasi-logo.png" alt="KASI — កសិ" width="72" height="72" loading="lazy" decoding="async" />
+          </div>
+          <h3><span aria-hidden="true">📝</span> ចុះឈ្មោះកសិករ</h3>
+          <form id="registerForm" class="form" novalidate>
+            <div class="field">
+              <label for="regName">👤 ឈ្មោះពេញ <span class="req">*</span></label>
+              <input id="regName" name="name" placeholder="ឧទាហរណ៍៖ សុខ សុភា" required />
+            </div>
+            <div class="field">
+              <label for="regPhone">📞 លេខទូរស័ព្ទ <span class="req">*</span></label>
+              <input id="regPhone" name="phone" placeholder="012345678 ឬ +855…" required />
+            </div>
+            <div class="field">
+              <label for="regEmail">📧 អ៊ីមែល <span class="req">*</span></label>
+              <input id="regEmail" name="email" type="email" placeholder="you@example.com" required />
+            </div>
+            <div class="field">
+              <label for="regProvince">📍 ខេត្ត <span class="req">*</span></label>
+              <select id="regProvince" name="province" required>
+                <option value="">ជ្រើសរើសខេត្ត…</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="regPassword">🔒 ពាក្យសម្ងាត់ <span class="req">*</span></label>
+              <input id="regPassword" name="password" type="password" placeholder="យ៉ាងតិច ៤ តួអក្សរ" required />
+            </div>
+            <button type="submit" class="btn btn-primary"><span aria-hidden="true">🚜</span> ចុះឈ្មោះ</button>
+            <p class="form-msg" id="registerMsg" role="status"></p>
+          </form>
+          <hr />
+          <h3><span aria-hidden="true">🔑</span> ចូលប្រើប្រាស់</h3>
+          <form id="loginForm" class="form" novalidate>
+            <div class="field">
+              <label for="loginEmail">📧 អ៊ីមែល</label>
+              <input id="loginEmail" name="email" type="email" placeholder="you@example.com" required />
+            </div>
+            <div class="field">
+              <label for="loginPassword">🔒 ពាក្យសម្ងាត់</label>
+              <input id="loginPassword" name="password" type="password" placeholder="ពាក្យសម្ងាត់របស់អ្នក" required />
+            </div>
+            <button type="submit" class="btn btn-primary"><span aria-hidden="true">🔑</span> ចូលប្រើប្រាស់</button>
+            <p class="form-msg" id="loginMsg" role="status"></p>
+          </form>
+        </div>
+
+        <div id="authLoggedIn" hidden>
+          <h3><span aria-hidden="true">👋</span> សូមស្វាគមន៍!</h3>
+          <p class="logged-in-name" id="loggedInName">—</p>
+          <p class="logged-in-province" id="loggedInProvince">—</p>
+          <button class="btn btn-ghost" id="logoutBtn"><span aria-hidden="true">🚪</span> ចាកចេញ</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span aria-hidden="true">➕</span> បន្ថែមទំនិញថ្មី</h3>
+        <form id="addProductForm" class="form" novalidate>
+          <div class="field">
+            <label for="prodName">🌾 ឈ្មោះទំនិញ <span class="req">*</span></label>
+            <input id="prodName" name="name" placeholder="ឧទាហរណ៍៖ ស្រូវសែនក្រូប" required />
+          </div>
+          <div class="field">
+            <label for="prodCategory">🏷️ ប្រភេទ <span class="req">*</span></label>
+            <select id="prodCategory" name="category" required>
+              <option value="">ជ្រើសរើសប្រភេទ…</option>
+              <option value="Rice">🌾 ស្រូវ</option>
+              <option value="Vegetables">🥬 បន្លែ</option>
+              <option value="Fruits">🍎 ផ្លែឈើ</option>
+              <option value="Meat">🥩 សាច់</option>
+              <option value="Fish">🐟 ត្រី</option>
+              <option value="Flowers">🌸 ផ្កា</option>
+              <option value="Other">📦 ផ្សេងៗ</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="prodPrice">💰 តម្លៃ (USD) <span class="req">*</span></label>
+              <input id="prodPrice" name="price" type="number" step="0.01" min="0.01" placeholder="0.00" required />
+            </div>
+            <div class="field">
+              <label for="prodQty">📦 បរិមាណ <span class="req">*</span></label>
+              <input id="prodQty" name="quantity" type="number" step="0.01" min="0" placeholder="0" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="prodUnit">⚖️ ខ្នាត <span class="req">*</span></label>
+            <input id="prodUnit" name="unit" placeholder="គីឡូក្រាម, កញ្ចប់, តោន…" required />
+          </div>
+          <div class="field">
+            <label for="prodDate">📅 ថ្ងៃប្រមូលផល</label>
+            <input id="prodDate" name="harvest_date" type="date" />
+          </div>
+          <div class="field">
+            <label for="prodDesc">📝 ការពិពណ៌នាខ្លី</label>
+            <input id="prodDesc" name="description" placeholder="ព័ត៌មានបន្ថែម (មិនចាំបាច់)" />
+          </div>
+          <button type="submit" class="btn btn-primary"><span aria-hidden="true">➕</span> ដាក់លក់ទំនិញ</button>
+          <p class="form-msg" id="addProductMsg" role="status"></p>
+        </form>
+      </div>
+
+      <div class="card products-card">
+        <h3><span aria-hidden="true">📦</span> ទំនិញរបស់ខ្ញុំ</h3>
+        <div id="myProducts" class="my-products-wrap">
+          <p class="empty-state">សូមចូលប្រើប្រាស់ដើម្បីមើលទំនិញរបស់អ្នក។</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ WEATHER TAB ============ -->
+  <section class="tab-panel" id="tab-weather">
+    <div class="panel-header"><h2><span aria-hidden="true">🌦️</span> អាកាសធាតុ</h2></div>
+    <div class="weather-controls">
+      <select id="weatherProvince" aria-label="ជ្រើសរើសខេត្ត"></select>
+      <button id="fetchWeatherBtn" class="btn btn-primary"><span aria-hidden="true">🔍</span> ពិនិត្យអាកាសធាតុ</button>
+    </div>
+    <div class="weather-card card" id="weatherResult">
+      <p class="empty-state">ជ្រើសរើសខេត្ត ហើយចុច "ពិនិត្យអាកាសធាតុ" ដើម្បីមើលព័ត៌មាន។</p>
+    </div>
+  </section>
+
+  <!-- ============ STATS TAB ============ -->
+  <section class="tab-panel" id="tab-stats">
+    <div class="panel-header"><h2><span aria-hidden="true">📊</span> ស្ថិតិទីផ្សារ</h2></div>
+    <div class="stats-grid" id="statsGrid">
+      <p class="empty-state loading-text">កំពុងផ្ទុកស្ថិតិ…</p>
+    </div>
+
+    <div class="charts-grid">
+      <div class="card chart-card">
+        <h3><span aria-hidden="true">📊</span> ចំនួនទំនិញតាមប្រភេទ</h3>
+        <div id="categoryBarChart" class="bar-chart"></div>
+      </div>
+      <div class="card chart-card">
+        <h3><span aria-hidden="true">🥧</span> សមាមាត្រប្រភេទផលិតផល</h3>
+        <div id="categoryPieChart" class="pie-chart-wrap"></div>
+      </div>
+      <div class="card chart-card">
+        <h3><span aria-hidden="true">💰</span> ការបែងចែកតម្លៃ</h3>
+        <div id="priceDistChart" class="bar-chart"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT TAB ============ -->
+  <section class="tab-panel" id="tab-about">
+    <div class="panel-header"><h2><span aria-hidden="true">ℹ️</span> អំពី កសិ</h2></div>
+    <div class="about-grid">
+      <div class="card about-card">
+        <p class="about-text">
+          <strong>កសិ (KASI)</strong> មានន័យថា "កសិកម្ម" ជាភាសាខ្មែរ — វាជាទីផ្សារឌីជីថល
+          ដែលភ្ជាប់កសិករកម្ពុជាទៅកាន់អ្នកទិញដោយផ្ទាល់ គ្មានអ្នកកណ្តាលកាត់កងចំណេញ។
+        </p>
+        <p class="about-text">
+          កសិករអាចដាក់លក់អ្វីដែលទើបប្រមូលផល ខណៈអ្នកទិញអាចរុករក ត្រង និងស្វែងរក
+          តាមប្រភេទ ខេត្ត ឬតម្លៃ។ គ្រប់គ្នាអាចពិនិត្យអាកាសធាតុផ្ទាល់
+          មុននឹងគ្រោងប្រមូលផល ឬដឹកជញ្ជូន។
+        </p>
+        <p class="about-text about-tech">🛠️ សាងសង់ដោយ Flask, JavaScript, NumPy, និង Pandas — ជាគម្រោងបញ្ចប់ការសិក្សាឆ្នាំទី១ផ្នែកព័ត៌មានវិទ្យា។</p>
+      </div>
+      <div class="card about-card">
+        <h3><span aria-hidden="true">🗺️</span> របៀបប្រើប្រាស់</h3>
+        <ol class="steps-list">
+          <li><span aria-hidden="true">📝</span> ចុះឈ្មោះ ឬចូលប្រើប្រាស់នៅផ្ទាំងកសិករ</li>
+          <li><span aria-hidden="true">➕</span> ដាក់លក់ផលិតផលរបស់អ្នក</li>
+          <li><span aria-hidden="true">🔍</span> អ្នកទិញស្វែងរកនៅទីផ្សារ</li>
+          <li><span aria-hidden="true">🌦️</span> ពិនិត្យអាកាសធាតុមុនប្រមូលផល/ដឹកជញ្ជូន</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="krama-strip"></div>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="footer-brand">
+        <img class="footer-logo" src="/static/img/kasi-logo-white.png" alt="KASI — កសិ" width="38" height="38" loading="lazy" decoding="async" />
+        <span>កសិ · KASI</span>
+      </div>
+      <p class="footer-tagline">KASI – Smart Farmer Marketplace<br />“Connecting Cambodian Farmers with Buyers”</p>
+      <p class="footer-about">ទីផ្សារឌីជីថលដែលភ្ជាប់កសិករកម្ពុជាទៅកាន់អ្នកទិញដោយផ្ទាល់ គ្មានអ្នកកណ្តាល។ សាងសង់ជាគម្រោងសិក្សាឆ្នាំទី១ផ្នែកព័ត៌មានវិទ្យា។</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook" onclick="return false;">📘</a>
+        <a href="#" aria-label="Telegram" onclick="return false;">✈️</a>
+        <a href="#" aria-label="TikTok" onclick="return false;">🎵</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>តំណរហ័ស</h4>
+      <ul class="footer-links">
+        <li><button data-tab="home">ទំព័រដើម</button></li>
+        <li><button data-tab="market">ទីផ្សារ</button></li>
+        <li><a href="/register">ចុះឈ្មោះជាអតិថិជន</a></li>
+        <li><button data-tab="dashboard">ផ្ទាំងកសិករ</button></li>
+        <li><button data-tab="weather">អាកាសធាតុ</button></li>
+        <li><button data-tab="stats">ស្ថិតិ</button></li>
+        <li><button data-tab="about">អំពីយើង</button></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>ទំនាក់ទំនង</h4>
+      <ul class="footer-contact">
+        <li>📍 ភ្នំពេញ, កម្ពុជា</li>
+        <li>📧 hello@kasi.app</li>
+        <li>📞 012 345 678</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>ព័ត៌មានថ្មីៗ</h4>
+      <form class="newsletter-form" id="newsletterForm" novalidate>
+        <input type="email" id="newsletterEmail" placeholder="អ៊ីមែលរបស់អ្នក" aria-label="អ៊ីមែលសម្រាប់ព័ត៌មានថ្មីៗ" required />
+        <button type="submit" class="btn btn-secondary btn-sm">ជាវ</button>
+      </form>
+      <p class="newsletter-note">ទទួលព័ត៌មានទីផ្សារ និងតម្លៃថ្មីៗ (ឧទាហរណ៍សម្រាប់គម្រោងនេះ — មិនផ្ញើសារពិតទេ)</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 កសិ (KASI). រក្សាសិទ្ធិគ្រប់យ៉ាង · គម្រោងសិក្សា Flask + JavaScript</p>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="ត្រឡប់ទៅលើ">↑</button>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

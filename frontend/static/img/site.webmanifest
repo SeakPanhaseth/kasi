@@ -1,0 +1,11 @@
+{
+  "name": "កសិ KASI — ទីផ្សារកសិករកម្ពុជា",
+  "short_name": "KASI",
+  "icons": [
+    { "src": "/static/img/favicon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/static/img/favicon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#2E7D32",
+  "background_color": "#FAF8F2",
+  "display": "standalone"
+}

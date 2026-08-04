@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ចុះឈ្មោះជាអតិថិជន — កសិ KASI</title>
+<meta name="description" content="ចុះឈ្មោះជាអតិថិជននៅលើកសិ (KASI) ដើម្បីទិញផលិតផលស្រស់ៗពីកសិករកម្ពុជាដោយផ្ទាល់" />
+<meta name="theme-color" content="#2E7D32" />
+<link rel="icon" href="/static/img/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="/static/img/favicon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/static/img/favicon-48.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/static/img/favicon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/static/img/apple-touch-icon.png" />
+<link rel="manifest" href="/static/img/site.webmanifest" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Battambang:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="auth-body">
+
+<!-- ============ LOADING SCREEN ============ -->
+<div id="appLoader" class="app-loader" aria-hidden="true">
+  <img class="app-loader-logo" src="/static/img/kasi-logo.png" alt="" width="96" height="96" />
+  <div class="app-loader-bar"><span></span></div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="krama-strip"></div>
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="ត្រឡប់ទៅទំព័រដើម កសិ">
+      <img class="brand-logo" src="/static/img/kasi-logo.png" alt="KASI — កសិ" width="42" height="42" loading="eager" decoding="async" />
+      <span class="brand-text">
+        <span class="brand-khmer">កសិ</span>
+        <span class="brand-name">KASI</span>
+      </span>
+    </a>
+    <a href="/" class="btn btn-ghost btn-sm auth-back-link"><span aria-hidden="true">←</span> ត្រឡប់ទៅទំព័រដើម</a>
+  </div>
+  <div class="krama-strip"></div>
+</header>
+
+<!-- Toast notifications -->
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<main class="auth-main">
+  <section class="auth-shell">
+
+    <!-- ===== Left: trust / brand panel ===== -->
+    <div class="auth-visual" aria-hidden="false">
+      <div class="auth-visual-decor" aria-hidden="true">
+        <span class="cloud c1">☁️</span>
+        <span class="cloud c2">☁️</span>
+        <span class="leaf l1">🍃</span>
+        <span class="leaf l2">🍃</span>
+      </div>
+      <div class="auth-visual-inner">
+        <span class="auth-visual-badge">🌾 ទីផ្សារកសិករកម្ពុជា</span>
+        <h1>ចូលរួមជាមួយ<br /><em>អតិថិជន</em>រាប់ពាន់នាក់</h1>
+        <p class="auth-visual-sub">បង្កើតគណនីអតិថិជនកសិ ដើម្បីទិញផលិតផលស្រស់ៗពីស្រែចម្ការ ដោយផ្ទាល់ពីកសិករ — គ្មានអ្នកកណ្តាល តម្លៃត្រឹមត្រូវ។</p>
+
+        <ul class="auth-benefits">
+          <li><span class="ab-icon" aria-hidden="true">🚜</span> ទិញផ្ទាល់ពីកសិករ — ស្រស់ និងតម្លៃត្រឹមត្រូវ</li>
+          <li><span class="ab-icon" aria-hidden="true">🌦️</span> ព័ត៌មានអាកាសធាតុជួយគ្រោងការទិញ-ដឹកជញ្ជូន</li>
+          <li><span class="ab-icon" aria-hidden="true">🔒</span> ព័ត៌មានផ្ទាល់ខ្លួនរបស់អ្នកមានសុវត្ថិភាព</li>
+          <li><span class="ab-icon" aria-hidden="true">📱</span> ប្រើប្រាស់បានយ៉ាងងាយ ជាភាសាខ្មែរទាំងស្រុង</li>
+        </ul>
+
+        <div class="auth-visual-stats" id="authVisualStats">
+          <div class="avs-item"><span class="avs-num" id="avsProducts">—</span><span class="avs-lbl">📦 ផលិតផលកំពុងលក់</span></div>
+          <div class="avs-item"><span class="avs-num">13+</span><span class="avs-lbl">🗺️ ខេត្តគ្របដណ្តប់</span></div>
+          <div class="avs-item"><span class="avs-num">100%</span><span class="avs-lbl">🇰🇭 ផលិតផលកម្ពុជា</span></div>
+        </div>
+
+        <blockquote class="auth-quote">
+          “តាំងពីប្រើកសិ ខ្ញុំទិញបានផលិតផលស្រស់ជាងមុន ហើយថ្លៃដឹកជញ្ជូនច្បាស់លាស់។”
+          <cite>— ដារា វិចិត្រ, អតិថិជនប្រចាំខេត្តភ្នំពេញ</cite>
+        </blockquote>
+      </div>
+    </div>
+
+    <!-- ===== Right: registration / login form ===== -->
+    <div class="auth-form-panel card">
+
+      <div class="auth-logo-wrap">
+        <img class="auth-logo" src="/static/img/kasi-logo.png" alt="KASI — កសិ" width="64" height="64" loading="lazy" decoding="async" />
+      </div>
+
+      <div id="authFormsWrap">
+        <div class="auth-toggle" role="tablist" aria-label="ជ្រើសរើសចុះឈ្មោះ ឬចូលប្រើប្រាស់">
+          <button type="button" class="auth-toggle-btn active" data-auth-tab="register" role="tab" aria-selected="true">📝 បង្កើតគណនី</button>
+          <button type="button" class="auth-toggle-btn" data-auth-tab="login" role="tab" aria-selected="false">🔑 ចូលប្រើប្រាស់</button>
+        </div>
+
+        <!-- ---- Register tab ---- -->
+        <div id="authTabRegister" class="auth-tab-content active" role="tabpanel">
+          <h2 class="auth-form-title"><span aria-hidden="true">🧺</span> ចុះឈ្មោះជាអតិថិជន</h2>
+          <p class="auth-form-sub">បំពេញព័ត៌មានខាងក្រោម ដើម្បីចាប់ផ្តើមទិញផលិតផលស្រស់ៗ។</p>
+
+          <form id="customerRegisterForm" class="form" novalidate>
+            <div class="field">
+              <label for="cusName">👤 ឈ្មោះពេញ <span class="req">*</span></label>
+              <input id="cusName" name="name" placeholder="ឧទាហរណ៍៖ សុខ សុភា" autocomplete="name" required />
+              <span class="field-error" id="err-cusName"></span>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="cusPhone">📞 លេខទូរស័ព្ទ <span class="req">*</span></label>
+                <input id="cusPhone" name="phone" placeholder="012345678 ឬ +855…" autocomplete="tel" required />
+                <span class="field-error" id="err-cusPhone"></span>
+              </div>
+              <div class="field">
+                <label for="cusEmail">📧 អ៊ីមែល <span class="req">*</span></label>
+                <input id="cusEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+                <span class="field-error" id="err-cusEmail"></span>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="cusProvince">📍 ខេត្ត <span class="req">*</span></label>
+                <select id="cusProvince" name="province" required>
+                  <option value="">ជ្រើសរើសខេត្ត…</option>
+                </select>
+                <span class="field-error" id="err-cusProvince"></span>
+              </div>
+              <div class="field">
+                <label for="cusAddress">🏠 អាសយដ្ឋានដឹកជញ្ជូន</label>
+                <input id="cusAddress" name="address" placeholder="ភូមិ, សង្កាត់, ខណ្ឌ… (មិនចាំបាច់)" autocomplete="street-address" />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="cusPassword">🔒 ពាក្យសម្ងាត់ <span class="req">*</span></label>
+                <div class="password-field">
+                  <input id="cusPassword" name="password" type="password" placeholder="យ៉ាងតិច ៤ តួអក្សរ" autocomplete="new-password" required />
+                  <button type="button" class="password-toggle-btn" data-target="cusPassword" aria-label="បង្ហាញ/លាក់ពាក្យសម្ងាត់">👁️</button>
+                </div>
+                <div class="strength-meter" id="strengthMeter" aria-hidden="true">
+                  <span class="strength-bar"></span><span class="strength-bar"></span><span class="strength-bar"></span>
+                </div>
+                <span class="field-error" id="err-cusPassword"></span>
+              </div>
+              <div class="field">
+                <label for="cusConfirmPassword">🔒 បញ្ជាក់ពាក្យសម្ងាត់ <span class="req">*</span></label>
+                <div class="password-field">
+                  <input id="cusConfirmPassword" name="confirm_password" type="password" placeholder="វាយពាក្យសម្ងាត់ម្តងទៀត" autocomplete="new-password" required />
+                  <button type="button" class="password-toggle-btn" data-target="cusConfirmPassword" aria-label="បង្ហាញ/លាក់ពាក្យសម្ងាត់">👁️</button>
+                </div>
+                <span class="field-error" id="err-cusConfirmPassword"></span>
+              </div>
+            </div>
+
+            <label class="terms-row">
+              <input type="checkbox" id="cusTerms" name="terms" required />
+              <span>ខ្ញុំយល់ព្រមតាម <a href="#" onclick="return false;">លក្ខខណ្ឌប្រើប្រាស់</a> និង <a href="#" onclick="return false;">គោលការណ៍ភាពឯកជន</a> របស់កសិ</span>
+            </label>
+            <span class="field-error" id="err-cusTerms"></span>
+
+            <button type="submit" class="btn btn-primary btn-lg"><span aria-hidden="true">🧺</span> បង្កើតគណនីអតិថិជន</button>
+            <p class="form-msg" id="registerMsg" role="status"></p>
+          </form>
+        </div>
+
+        <!-- ---- Login tab ---- -->
+        <div id="authTabLogin" class="auth-tab-content" role="tabpanel" hidden>
+          <h2 class="auth-form-title"><span aria-hidden="true">👋</span> សូមស្វាគមន៍មកវិញ</h2>
+          <p class="auth-form-sub">ចូលប្រើប្រាស់គណនីអតិថិជនរបស់អ្នក។</p>
+
+          <form id="customerLoginForm" class="form" novalidate>
+            <div class="field">
+              <label for="cusLoginEmail">📧 អ៊ីមែល <span class="req">*</span></label>
+              <input id="cusLoginEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="cusLoginPassword">🔒 ពាក្យសម្ងាត់ <span class="req">*</span></label>
+              <div class="password-field">
+                <input id="cusLoginPassword" name="password" type="password" placeholder="ពាក្យសម្ងាត់របស់អ្នក" autocomplete="current-password" required />
+                <button type="button" class="password-toggle-btn" data-target="cusLoginPassword" aria-label="បង្ហាញ/លាក់ពាក្យសម្ងាត់">👁️</button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg"><span aria-hidden="true">🔑</span> ចូលប្រើប្រាស់</button>
+            <p class="form-msg" id="loginMsg" role="status"></p>
+          </form>
+        </div>
+      </div>
+
+      <!-- ---- Logged in state ---- -->
+      <div id="authLoggedInPanel" hidden>
+        <div class="auth-success-icon" aria-hidden="true">🎉</div>
+        <h2 class="auth-form-title auth-center"><span aria-hidden="true">👋</span> សូមស្វាគមន៍, <span id="loggedInCusName">—</span>!</h2>
+        <p class="auth-form-sub auth-center">គណនីអតិថិជនរបស់អ្នកបានរួចរាល់ហើយ។ ឥឡូវអ្នកអាចចាប់ផ្តើមរុករកទីផ្សារបាន។</p>
+        <p class="logged-in-province auth-center" id="loggedInCusProvince">—</p>
+        <div class="auth-success-actions">
+          <a href="/#market" class="btn btn-primary btn-lg auth-goto-market"><span aria-hidden="true">🛒</span> ចាប់ផ្តើមទិញឥឡូវនេះ</a>
+          <button type="button" class="btn btn-ghost" id="cusLogoutBtn"><span aria-hidden="true">🚪</span> ចាកចេញ</button>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+</main>
+
+<footer class="site-footer auth-footer">
+  <div class="krama-strip"></div>
+  <div class="footer-bottom">
+    <p>© 2026 កសិ (KASI). រក្សាសិទ្ធិគ្រប់យ៉ាង · គម្រោងសិក្សា Flask + JavaScript</p>
+  </div>
+</footer>
+
+<script src="/static/js/register.js"></script>
+</body>
+</html>
